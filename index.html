@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Strong Essay Builder | S1→S2 / S2→S3 | Resiliency, Achievement, Problem Solving, Self-Efficacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #dce4ed 100%);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+        .worksheet-container { max-width: 1400px; margin: 0 auto; }
+        .hero {
+            background: linear-gradient(105deg, #0f2b3d 0%, #1c4e6c 100%);
+            border-radius: 2rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "⭐";
+            position: absolute;
+            right: 2rem;
+            bottom: 1rem;
+            font-size: 5rem;
+            opacity: 0.15;
+        }
+        .hero h1 { font-size: 2.4rem; font-weight: 800; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .hero h1 i { background: #ffb347; padding: 8px 14px; border-radius: 50px; font-size: 1.5rem; color: #1f3b4c; }
+        .hero p { margin-top: 0.8rem; font-size: 1.05rem; opacity: 0.9; max-width: 80%; border-left: 4px solid #ffb347; padding-left: 1.2rem; }
+        .two-columns { display: flex; flex-wrap: wrap; gap: 2rem; }
+        .form-panel { flex: 2.2; min-width: 340px; background: white; border-radius: 2rem; padding: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+        .score-panel { flex: 1.2; min-width: 300px; background: #ffffff; border-radius: 2rem; padding: 1.8rem; box-shadow: 0 15px 35px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 1.5rem; }
+        .section-card {
+            background: #fbfdff;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #eaf0f6;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+        .section-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .section-header {
+            background: #f5f9fe;
+            padding: 1.1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eaf0f6;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .section-header:hover { background: #eef4fa; }
+        .section-header i { color: #1f6e8c; width: 28px; font-size: 1.2rem; }
+        .section-header .chevron { margin-left: auto; transition: transform 0.3s; }
+        .section-header .badge-essential {
+            background: #e74c3c; color: white; font-size: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 30px; margin-left: 8px;
+        }
+        .section-body { padding: 1.5rem; display: block; }
+        .section-body.collapsed { display: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+            font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; color: #1f3b4c;
+        }
+        .points-badge {
+            background: #eef2f9; padding: 0.15rem 0.7rem; border-radius: 30px;
+            font-size: 0.7rem; font-weight: 600; color: #1f6392;
+        }
+        .helper-text { font-size: 0.7rem; font-weight: normal; color: #6f8aa3; margin-left: 6px; }
+        .prompt-box {
+            background: #f0f6fe; border-left: 4px solid #ffb347; padding: 0.8rem 1rem;
+            border-radius: 0.8rem; margin-bottom: 0.8rem; font-size: 0.8rem; color: #1a3b4f;
+        }
+        .prompt-box i { color: #ffb347; margin-right: 6px; }
+        input, textarea, select {
+            width: 100%; padding: 0.8rem 1.1rem; border: 1.5px solid #e2e8f0;
+            border-radius: 1rem; font-family: inherit; font-size: 0.95rem; transition: 0.2s; background: white;
+        }
+        textarea { resize: vertical; }
+        input:focus, textarea:focus { border-color: #2c7da0; box-shadow: 0 0 0 3px rgba(44,125,160,0.12); outline: none; }
+        .valid-field { border-color: #2ecc71; background-color: #f0fff4; }
+        .invalid-field { border-color: #e74c3c; background-color: #fff8f7; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.8rem 0 0.5rem; }
+        .btn {
+            border: none; padding: 0.75rem 1.6rem; border-radius: 2rem;
+            font-weight: 600; font-size: 0.9rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 10px; transition: 0.2s;
+        }
+        .btn-primary { background: #1f6e8c; color: white; }
+        .btn-primary:hover { background: #0e5a74; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31,110,140,0.3); }
+        .btn-success { background: #2c7a4d; color: white; }
+        .btn-success:hover { background: #1e5f3a; transform: translateY(-2px); }
+        .btn-warning { background: #e67e22; color: white; }
+        .btn-warning:hover { background: #d35400; transform: translateY(-2px); }
+        .btn-outline { background: white; border: 1.5px solid #cbd5e1; color: #2c3e50; }
+        .btn-outline:hover { background: #f1f5f9; }
+        .btn-info { background: #3b82f6; color: white; }
+        .btn-info:hover { background: #2563eb; }
+        .score-card { background: #f8fafc; border-radius: 1.5rem; padding: 1.2rem; border: 1px solid #e9edf2; }
+        .total-score {
+            background: linear-gradient(135deg, #0f2b3d, #1c4e6c);
+            color: white; border-radius: 1.5rem; padding: 1.2rem; text-align: center;
+            position: relative;
+        }
+        .total-score .score-number { font-size: 3rem; font-weight: 800; }
+        .total-score .max-score { font-size: 0.85rem; opacity: 0.8; }
+        .preview-box {
+            background: #fefcf5; border-radius: 1.2rem; padding: 1rem;
+            border: 1px solid #f0e6d0; max-height: 420px; overflow-y: auto;
+            font-size: 0.8rem; white-space: pre-line;
+        }
+        .preview-box h4 { margin-bottom: 0.5rem; color: #1f3b4c; }
+        .badge-strong { background: #ffb347; color: #1f3b4c; padding: 0.1rem 0.6rem; border-radius: 30px; font-size: 0.6rem; font-weight: 700; }
+        .guidance-tip { background: #eaf6f0; padding: 0.6rem 1rem; border-radius: 0.8rem; margin: 0.5rem 0; font-size: 0.8rem; border-left: 3px solid #2c7a4d; }
+        footer { margin-top: 3rem; text-align: center; padding: 1.5rem; color: #2c5a6e; border-top: 1px solid #d4e2ec; background: #f4f9fe; border-radius: 1.5rem; }
+        footer a { color: #1f6e8c; text-decoration: none; font-weight: 500; }
+        @media (max-width: 800px) {
+            .hero p { max-width: 100%; }
+            .two-columns { flex-direction: column; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="worksheet-container">
+    <div class="hero">
+        <h1><i class="fas fa-rocket"></i> Strong Essay Builder <span style="background:#ffb347; font-size:0.9rem; padding:0.3rem 1rem; border-radius:40px;">S1→S2 | S2→S3</span></h1>
+        <p>Rancang esai by MUHAMMAD KHAIRUL, S.PD, M.PD menunjukkan <strong>resiliensi, orientasi berprestasi, problem solving, dan self-efficacy</strong>. Dilengkapi panduan per bagian, pertanyaan pemantik, dan penilaian mandiri untuk membuat pewawancara takjub.</p>
+    </div>
+
+    <div class="two-columns">
+        <div class="form-panel">
+            <!-- IDENTITAS & TARGET -->
+            <div class="section-card">
+                <div class="section-header" data-section="identity">
+                    <i class="fas fa-id-card"></i> Identitas & Target Studi
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="fullName" placeholder="Tulis nama lengkap Anda"></div>
+                    <div class="form-group"><label>Program Studi yang Dituju <span class="points-badge">3 poin</span></label>
+                        <input type="text" id="targetProgram" placeholder="Contoh: Magister Ilmu Komputer, Doktor Psikologi, dll.">
+                    </div>
+                    <div class="form-group"><label>Universitas / Institusi Target</label>
+                        <input type="text" id="targetUniv" placeholder="Nama universitas tujuan">
+                    </div>
+                    <div class="form-group"><label>Jenjang yang Dilamar <span class="points-badge">1 poin</span></label>
+                        <select id="studyLevel">
+                            <option value="">-- Pilih --</option>
+                            <option value="S2 (Master)">S2 (Master)</option>
+                            <option value="S3 (Doktoral)">S3 (Doktoral)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Bidang Keahlian / Minat Riset <span class="points-badge">2 poin</span></label>
+                        <input type="text" id="researchInterest" placeholder="Contoh: Kecerdasan buatan, pendidikan inklusif, ekonomi perilaku">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. LATAR BELAKANG & MOTIVASI KUAT -->
+            <div class="section-card">
+                <div class="section-header" data-section="motivation">
+                    <i class="fas fa-fire"></i> 1. Latar Belakang & Motivasi <span class="badge-essential">WAJIB</span>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-lightbulb"></i> <strong>Pertanyaan pemantik:</strong> Apa yang membuat Anda terpikat pada bidang ini? Ceritakan momen penting yang memicu minat Anda. Hubungkan pengalaman pribadi, akademik, atau profesional dengan program yang dituju.
+                    </div>
+                    <div class="guidance-tip">
+                        <i class="fas fa-pen-fancy"></i> <strong>Tips:</strong> Mulailah dengan cerita spesifik, bukan pernyataan umum. Tunjukkan "panggilan" dan keseriusan Anda.
+                    </div>
+                    <div class="form-group"><label>Tulisan latar belakang & motivasi <span class="points-badge">8 poin</span> <span class="helper-text">Min 150 karakter</span></label>
+                        <textarea id="motivationText" rows="5" placeholder="Ceritakan latar belakang, inspirasi, dan alasan kuat mengapa Anda memilih program ini..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PENGALAMAN RELEVAN & PRESTASI (ORIENTASI BERPRESTASI) -->
+            <div class="section-card">
+                <div class="section-header" data-section="achievement">
+                    <i class="fas fa-trophy"></i> 2. Pengalaman & Prestasi <span class="badge-essential">WAJIB</span>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-star"></i> <strong>Pertanyaan pemantik:</strong> Sebutkan 2-3 pencapaian terpenting Anda (akademik, profesional, organisasi). Apa dampaknya? Bagaimana Anda mengukur keberhasilan? Tunjukkan peran kepemimpinan dan inisiatif.
+                    </div>
+                    <div class="guidance-tip">
+                        <i class="fas fa-arrow-up"></i> <strong>Tips:</strong> Gunakan format STARR: Situasi, Tugas, Aksi, Hasil, Refleksi. Kuantiﬁkasikan jika mungkin.
+                    </div>
+                    <div class="form-group"><label>Prestasi & pengalaman relevan <span class="points-badge">10 poin</span> <span class="helper-text">Min 200 karakter</span></label>
+                        <textarea id="achievementText" rows="6" placeholder="Ceritakan prestasi, proyek, penelitian, atau peran penting yang menunjukkan kapasitas Anda..."></textarea>
+                    </div>
+                    <div class="form-group"><label>Penghargaan / Pengakuan (opsional)</label>
+                        <input type="text" id="awards" placeholder="Beasiswa, juara lomba, best paper, dll.">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. TANTANGAN & RESILIENSI (PROBLEM SOLVING + RESILIENSI) -->
+            <div class="section-card">
+                <div class="section-header" data-section="resilience">
+                    <i class="fas fa-shield-heart"></i> 3. Tantangan & Resiliensi <span class="badge-essential">WAJIB</span>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-hammer"></i> <strong>Pertanyaan pemantik:</strong> Ceritakan kegagalan atau tantangan terbesar yang pernah Anda hadapi. Bagaimana Anda mengatasinya? Apa yang Anda pelajari? Tunjukkan kemampuan beradaptasi, ketekunan, dan pemecahan masalah.
+                    </div>
+                    <div class="guidance-tip">
+                        <i class="fas fa-heart"></i> <strong>Tips:</strong> Jangan takut menceritakan kegagalan. Fokus pada proses pemulihan dan pembelajaran. Ini menunjukkan kedewasaan dan resiliensi.
+                    </div>
+                    <div class="form-group"><label>Pengalaman tantangan & solusi <span class="points-badge">12 poin</span> <span class="helper-text">Min 200 karakter</span></label>
+                        <textarea id="resilienceText" rows="6" placeholder="Ceritakan hambatan besar, bagaimana Anda merespons, strategi pemecahan masalah, dan pelajaran berharga..."></textarea>
+                    </div>
+                    <div class="form-group"><label>Kemampuan Problem Solving yang Anda miliki (contoh konkret) <span class="points-badge">5 poin</span></label>
+                        <textarea id="problemSolving" rows="3" placeholder="Contoh: analisis data, negosiasi, coding, desain eksperimen, dll. Berikan bukti."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. ORIENTASI PRESTASI & RENCANA MASA DEPAN -->
+            <div class="section-card">
+                <div class="section-header" data-section="future">
+                    <i class="fas fa-flag-checkered"></i> 4. Visi & Rencana Masa Depan
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-crosshairs"></i> <strong>Pertanyaan pemantik:</strong> Apa tujuan jangka panjang Anda? Bagaimana program ini menjadi jembatan menuju tujuan tersebut? Kontribusi apa yang ingin Anda berikan bagi masyarakat, ilmu pengetahuan, atau industri?
+                    </div>
+                    <div class="form-group"><label>Visi jangka panjang & kontribusi <span class="points-badge">8 poin</span> <span class="helper-text">Min 150 karakter</span></label>
+                        <textarea id="visionText" rows="5" placeholder="Jelaskan mimpi besar Anda, perubahan yang ingin Anda ciptakan, dan bagaimana studi ini akan membantu..."></textarea>
+                    </div>
+                    <div class="form-group"><label>Rencana spesifik selama studi (topik riset, kolaborasi, keterampilan yang ingin dikuasai) <span class="points-badge">5 poin</span></label>
+                        <textarea id="studyPlan" rows="3" placeholder="Misal: 'Saya ingin meneliti X dengan menggunakan metode Y, dan bekerja sama dengan Prof. Z'"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SELF-EFFICACY & KEYAKINAN DIRI -->
+            <div class="section-card">
+                <div class="section-header" data-section="selfefficacy">
+                    <i class="fas fa-brain"></i> 5. Self-Efficacy & Keyakinan
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-check-circle"></i> <strong>Pertanyaan pemantik:</strong> Apa yang membuat Anda yakin bisa berhasil di program ini dan setelah lulus? Kekuatan apa yang Anda miliki untuk menghadapi kompleksitas studi lanjut?
+                    </div>
+                    <div class="form-group"><label>Tuliskan keyakinan dan kekuatan diri <span class="points-badge">5 poin</span> <span class="helper-text">Min 100 karakter</span></label>
+                        <textarea id="selfefficacyText" rows="4" placeholder="Ceritakan kapasitas Anda: kemampuan belajar, adaptasi, kerja keras, dan ketahanan mental..."></textarea>
+                    </div>
+                    <div class="form-group"><label>Referensi / Contoh konkret yang mendukung keyakinan tersebut</label>
+                        <input type="text" id="selfefficacyExample" placeholder="Contoh: 'Saya berhasil menyelesaikan proyek X dalam waktu 3 bulan meski keterbatasan sumber daya'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. PENUTUP & KESIMPULAN KUAT -->
+            <div class="section-card">
+                <div class="section-header" data-section="closing">
+                    <i class="fas fa-handshake"></i> 6. Penutup & Kesimpulan
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-arrow-right"></i> <strong>Pertanyaan pemantik:</strong> Tulislah kalimat penutup yang ringkas, berkesan, dan menguatkan motivasi Anda. Tunjukkan antusiasme dan komitmen.
+                    </div>
+                    <div class="form-group"><label>Paragraf penutup esai <span class="points-badge">4 poin</span> <span class="helper-text">Min 60 karakter</span></label>
+                        <textarea id="closingText" rows="3" placeholder="Tutup dengan pernyataan yang menggambarkan determinasi dan harapan Anda..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. PERNYATAAN KESELARASAN DENGAN PROGRAM -->
+            <div class="section-card">
+                <div class="section-header" data-section="alignment">
+                    <i class="fas fa-puzzle-piece"></i> 7. Keselarasan dengan Program
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="section-body">
+                    <div class="prompt-box">
+                        <i class="fas fa-check-double"></i> <strong>Pertanyaan pemantik:</strong> Mengapa Anda memilih program ini (bukan yang lain)? Sebutkan dosen, mata kuliah, atau laboratorium yang menarik perhatian Anda.
+                    </div>
+                    <div class="form-group"><label>Alasan spesifik memilih program ini <span class="points-badge">6 poin</span></label>
+                        <textarea id="alignmentText" rows="4" placeholder="Sebutkan keunikan program, kecocokan dengan minat riset, atau dosen yang ingin Anda bimbing..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button id="validateBtn" class="btn btn-primary"><i class="fas fa-check-circle"></i> Validasi & Skor Esai</button>
+                <button id="resetBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset</button>
+                <button id="exportWordBtn" class="btn btn-success"><i class="fas fa-file-word"></i> Ekspor ke Word</button>
+                <button id="copyBtn" class="btn btn-info"><i class="fas fa-copy"></i> Salin Esai</button>
+            </div>
+        </div>
+
+        <!-- PANEL SKOR & PRATINJAU ESAI -->
+        <div class="score-panel">
+            <div class="total-score">
+                <div style="font-weight:500;">📌 Kekuatan Esai Anda</div>
+                <div class="score-number" id="totalScore">0</div>
+                <div class="max-score">Maksimal 69 poin</div>
+                <div style="font-size:0.8rem; opacity:0.8; margin-top:0.3rem;">Semakin tinggi, semakin kuat kesan Anda</div>
+            </div>
+            <div class="score-card">
+                <div style="font-weight:700; margin-bottom:10px;"><i class="fas fa-list-check"></i> Rincian Penilaian</div>
+                <div id="scoreDetails" style="max-height: 250px; overflow-y: auto; font-size:0.8rem;"></div>
+            </div>
+            <div class="preview-box">
+                <h4><i class="fas fa-file-alt"></i> Pratinjau Esai Terintegrasi</h4>
+                <div id="essayPreview" style="white-space:pre-line;">Lengkapi semua bagian untuk melihat draft esai utuh.</div>
+            </div>
+            <button id="copyPreviewBtn" class="btn btn-outline" style="width:100%; margin-top:0.3rem;"><i class="fas fa-copy"></i> Salin Pratinjau Esai</button>
+        </div>
+    </div>
+    <footer>Product by <strong>CV. Simpul Project Academy</strong> | <a href="https://www.simpulacademy.com">www.simpulacademy.com</a> | Kerjasama <a href="https://www.akademiksolusibna.online">akademiksolusibna.online</a></footer>
+</div>
+
+<script>
+    // Elemen utama
+    const fields = {
+        fullName: document.getElementById('fullName'),
+        targetProgram: document.getElementById('targetProgram'),
+        targetUniv: document.getElementById('targetUniv'),
+        studyLevel: document.getElementById('studyLevel'),
+        researchInterest: document.getElementById('researchInterest'),
+        motivationText: document.getElementById('motivationText'),
+        achievementText: document.getElementById('achievementText'),
+        awards: document.getElementById('awards'),
+        resilienceText: document.getElementById('resilienceText'),
+        problemSolving: document.getElementById('problemSolving'),
+        visionText: document.getElementById('visionText'),
+        studyPlan: document.getElementById('studyPlan'),
+        selfefficacyText: document.getElementById('selfefficacyText'),
+        selfefficacyExample: document.getElementById('selfefficacyExample'),
+        closingText: document.getElementById('closingText'),
+        alignmentText: document.getElementById('alignmentText')
+    };
+
+    // Fungsi skor (total 69)
+    function calculateScore() {
+        let total = 0;
+        let details = [];
+        const val = (el) => el.value.trim();
+        const len = (el) => el.value.trim().length;
+        const target = val(fields.targetProgram);
+        const level = val(fields.studyLevel);
+        const interest = val(fields.researchInterest);
+        const motiv = val(fields.motivationText);
+        const achiev = val(fields.achievementText);
+        const awards = val(fields.awards);
+        const resil = val(fields.resilienceText);
+        const prob = val(fields.problemSolving);
+        const vision = val(fields.visionText);
+        const plan = val(fields.studyPlan);
+        const selfeff = val(fields.selfefficacyText);
+        const selfexp = val(fields.selfefficacyExample);
+        const close = val(fields.closingText);
+        const align = val(fields.alignmentText);
+
+        // Target program (3)
+        if (target) { total += 3; details.push({n:"Program target", e:3,m:3}); } else details.push({n:"Program target", e:0,m:3});
+        // Jenjang (1)
+        if (level) { total += 1; details.push({n:"Jenjang", e:1,m:1}); } else details.push({n:"Jenjang", e:0,m:1});
+        // Minat riset (2)
+        if (interest.length >= 10) { total += 2; details.push({n:"Minat riset", e:2,m:2}); } else details.push({n:"Minat riset", e:0,m:2});
+        // Motivasi (8)
+        if (motiv.length >= 150) { total += 8; details.push({n:"Motivasi", e:8,m:8}); } else details.push({n:"Motivasi", e:0,m:8});
+        // Prestasi (10)
+        if (achiev.length >= 200) { total += 10; details.push({n:"Prestasi", e:10,m:10}); } else details.push({n:"Prestasi", e:0,m:10});
+        // Penghargaan (bonus 2)
+        if (awards) { total += 2; details.push({n:"Penghargaan", e:2,m:2}); } else details.push({n:"Penghargaan", e:0,m:2});
+        // Resiliensi (12)
+        if (resil.length >= 200) { total += 12; details.push({n:"Resiliensi", e:12,m:12}); } else details.push({n:"Resiliensi", e:0,m:12});
+        // Problem solving (5)
+        if (prob.length >= 50) { total += 5; details.push({n:"Problem solving", e:5,m:5}); } else details.push({n:"Problem solving", e:0,m:5});
+        // Visi (8)
+        if (vision.length >= 150) { total += 8; details.push({n:"Visi", e:8,m:8}); } else details.push({n:"Visi", e:0,m:8});
+        // Rencana studi (5)
+        if (plan.length >= 50) { total += 5; details.push({n:"Rencana studi", e:5,m:5}); } else details.push({n:"Rencana studi", e:0,m:5});
+        // Self-efficacy (5)
+        if (selfeff.length >= 100) { total += 5; details.push({n:"Self-efficacy", e:5,m:5}); } else details.push({n:"Self-efficacy", e:0,m:5});
+        // Contoh self-efficacy (bonus 2)
+        if (selfexp) { total += 2; details.push({n:"Contoh self-efficacy", e:2,m:2}); } else details.push({n:"Contoh self-efficacy", e:0,m:2});
+        // Penutup (4)
+        if (close.length >= 60) { total += 4; details.push({n:"Penutup", e:4,m:4}); } else details.push({n:"Penutup", e:0,m:4});
+        // Keselarasan (6)
+        if (align.length >= 50) { total += 6; details.push({n:"Keselarasan program", e:6,m:6}); } else details.push({n:"Keselarasan program", e:0,m:6});
+        return { total, details, max: 69 };
+    }
+
+    // Membuat esai utuh dari semua bagian
+    function generateFullEssay() {
+        const name = fields.fullName.value.trim() || "[Nama]";
+        const program = fields.targetProgram.value.trim() || "[Program Studi]";
+        const univ = fields.targetUniv.value.trim() || "[Universitas]";
+        const level = fields.studyLevel.value || "S2";
+        const interest = fields.researchInterest.value.trim() || "[Bidang Minat]";
+        const motiv = fields.motivationText.value.trim() || "[Latar belakang & motivasi]";
+        const achiev = fields.achievementText.value.trim() || "[Pengalaman & prestasi]";
+        const awards = fields.awards.value.trim() ? `Penghargaan: ${fields.awards.value.trim()}` : "";
+        const resil = fields.resilienceText.value.trim() || "[Tantangan & resiliensi]";
+        const prob = fields.problemSolving.value.trim() || "[Problem solving]";
+        const vision = fields.visionText.value.trim() || "[Visi & kontribusi]";
+        const plan = fields.studyPlan.value.trim() || "[Rencana studi]";
+        const selfeff = fields.selfefficacyText.value.trim() || "[Keyakinan diri]";
+        const selfexp = fields.selfefficacyExample.value.trim() ? `Contoh: ${fields.selfefficacyExample.value.trim()}` : "";
+        const close = fields.closingText.value.trim() || "[Penutup]";
+        const align = fields.alignmentText.value.trim() || "[Alasan memilih program]";
+
+        let essay = `**ESAI STUDI LANJUT**\n\n`;
+        essay += `Nama: ${name}\nProgram: ${program} (${level})\nUniversitas: ${univ}\nMinat Riset: ${interest}\n\n`;
+        essay += `**1. Latar Belakang & Motivasi**\n${motiv}\n\n`;
+        essay += `**2. Pengalaman & Prestasi**\n${achiev}\n${awards ? awards+'\n' : ''}\n`;
+        essay += `**3. Tantangan & Resiliensi**\n${resil}\n\nKemampuan Problem Solving: ${prob}\n\n`;
+        essay += `**4. Visi & Rencana Masa Depan**\n${vision}\nRencana studi: ${plan}\n\n`;
+        essay += `**5. Self-Efficacy & Keyakinan**\n${selfeff}\n${selfexp ? selfexp+'\n' : ''}\n`;
+        essay += `**6. Keselarasan dengan Program**\n${align}\n\n`;
+        essay += `**7. Penutup**\n${close}\n\n`;
+        essay += `---\nDraft esai ini disusun menggunakan Strong Essay Builder Q1.`;
+        return essay;
+    }
+
+    function updateUI() {
+        const { total, details, max } = calculateScore();
+        document.getElementById('totalScore').innerText = total;
+        let html = '';
+        details.forEach(d => {
+            const status = d.e === d.m ? '✅' : (d.e === 0 ? '⚠️' : '🔄');
+            html += `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #eef2f5; padding:4px 0;"><span>${status} ${d.n}</span><span>${d.e}/${d.m}</span></div>`;
+        });
+        document.getElementById('scoreDetails').innerHTML = html;
+        // Preview esai
+        document.getElementById('essayPreview').innerText = generateFullEssay();
+        // Styling validasi otomatis
+        for (let key in fields) {
+            const el = fields[key];
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                if (el.value.trim().length > 0) el.classList.add('valid-field');
+                else el.classList.remove('valid-field');
+            }
+        }
+        // Khusus untuk select
+        if (fields.studyLevel.value) fields.studyLevel.classList.add('valid-field');
+        else fields.studyLevel.classList.remove('valid-field');
+        saveToLocal();
+    }
+
+    function saveToLocal() {
+        const data = {};
+        for (let key in fields) {
+            data[key] = fields[key].value;
+        }
+        localStorage.setItem('strong_essay_data', JSON.stringify(data));
+    }
+
+    function loadFromLocal() {
+        const raw = localStorage.getItem('strong_essay_data');
+        if (raw) {
+            try {
+                const data = JSON.parse(raw);
+                for (let key in data) {
+                    if (fields[key]) fields[key].value = data[key];
+                }
+                updateUI();
+            } catch(e) {}
+        }
+    }
+
+    function resetForm() {
+        for (let key in fields) {
+            fields[key].value = '';
+        }
+        fields.studyLevel.value = '';
+        updateUI();
+        saveToLocal();
+        alert('Semua data telah direset');
+    }
+
+    function exportToWord() {
+        const { total } = calculateScore();
+        const essay = generateFullEssay();
+        const content = `
+            <html>
+            <head><meta charset="UTF-8"><title>Esai Studi Lanjut</title>
+            <style>body { font-family: 'Times New Roman', serif; margin: 2cm; } h1 { color: #1f6e8c; } </style>
+            </head>
+            <body>
+            <h1>Esai Studi Lanjut</h1>
+            <p>${essay.replace(/\n/g, '<br>')}</p>
+            <p><em>Skor kekuatan esai: ${total}/69</em></p>
+            <p>Dihasilkan dari Strong Essay Builder Q1 oleh CV. Simpul Project Academy.</p>
+            </body>
+            </html>
+        `;
+        const blob = new Blob([content], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `essai_studi_${new Date().toISOString().slice(0,19)}.doc`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    function copyEssay() {
+        const essay = generateFullEssay();
+        navigator.clipboard.writeText(essay).then(() => alert('Esai utuh disalin ke clipboard')).catch(() => alert('Gagal menyalin'));
+    }
+
+    function copyPreview() {
+        const preview = document.getElementById('essayPreview').innerText;
+        navigator.clipboard.writeText(preview).then(() => alert('Pratinjau esai disalin')).catch(() => alert('Gagal menyalin'));
+    }
+
+    // Event binding
+    document.getElementById('validateBtn').addEventListener('click', () => { updateUI(); alert(`Skor esai Anda: ${calculateScore().total}/69. Semakin tinggi, semakin kuat!`); });
+    document.getElementById('resetBtn').addEventListener('click', resetForm);
+    document.getElementById('exportWordBtn').addEventListener('click', exportToWord);
+    document.getElementById('copyBtn').addEventListener('click', copyEssay);
+    document.getElementById('copyPreviewBtn').addEventListener('click', copyPreview);
+
+    // Auto save on input
+    for (let key in fields) {
+        const el = fields[key];
+        el.addEventListener('input', () => { updateUI(); saveToLocal(); });
+        el.addEventListener('change', () => { updateUI(); saveToLocal(); });
+    }
+
+    // Accordion
+    document.querySelectorAll('.section-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const body = header.nextElementSibling;
+            if (body && body.classList.contains('section-body')) {
+                body.classList.toggle('collapsed');
+                const chevron = header.querySelector('.chevron');
+                if (chevron) chevron.classList.toggle('fa-chevron-down');
+                if (chevron) chevron.classList.toggle('fa-chevron-up');
+            }
+        });
+    });
+
+    loadFromLocal();
+    updateUI();
+</script>
+</body>
+</html>
